@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Japan Timeline – Horizontal Parallax</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --pol:#ffecec; --eco:#eafaf1; --cul:#fff8e1;
+    --red:#b70016; --grey:#445;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:#0b1f33;color:#fff;overflow-x:hidden;
+  }
+  /* ------ PARALLAX BACKGROUND ------ */
+  .parallax{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    pointer-events:none;z-index:-1;
+  }
+  .layer{
+    position:absolute;width:100%;height:100%;
+    background-repeat:no-repeat;background-size:cover;
+  }
+  .mountains{ background-image:url('data:image/svg+xml;utf8,\
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><path d="M0 400V220l100-40 100 60 100-80 100 100 100-140 100 120 100-100 100 80 100-60 100 40v180z" fill="%23b70016" opacity=".25"/></svg>'); }
+  .clouds{ background-image:url('data:image/svg+xml;utf8,\
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><ellipse cx="200" cy="100" rx="80" ry="30" fill="%23fff" opacity=".15"/><ellipse cx="600" cy="150" rx="120" ry="40" fill="%23fff" opacity=".1"/><ellipse cx="1000" cy="80" rx="100" ry="35" fill="%23fff" opacity=".12"/></svg>'); }
+  .grid{
+    background-image:linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),
+                     linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+    background-size:60px 60px;
+  }
+
+  /* ------ HORIZONTAL SCROLL TRACK ------ */
+  .track{
+    display:flex;
+    width:max-content;
+    height:100vh;
+    scroll-snap-type:x mandatory;
+    overflow-x:scroll;
+    scroll-behavior:smooth;
+  }
+  .card{
+    flex:0 0 100vw;
+    scroll-snap-align:start;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:10vmin;
+  }
+  .content{
+    max-width:700px;
+    background:rgba(255,255,255,.95);
+    color:var(--grey);
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 8px 30px rgba(0,0,0,.35);
+    opacity:0;
+    transform:translateY(40px);
+    transition:all .8s ease;
+  }
+  .card.in .content{opacity:1;transform:none}
+
+  h2{margin-bottom:.4em;font-size:clamp(2rem,5vw,3.5rem)}
+  .year{font-size:clamp(3.5rem,8vw,6rem);font-weight:900;color:var(--red);line-height:1}
+  .significance{margin-top:1em;font-size:1.1em;line-height:1.5}
+  iframe{width:100%;height:200px;border-radius:8px;border:0;margin-top:15px}
+
+  /* ------ NAV HINTS ------ */
+  .hint{
+    position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:rgba(0,0,0,.5);padding:8px 18px;border-radius:20px;font-size:14px;
+  }
+  /* ------ SOURCE ------ */
+  footer{position:fixed;bottom:4px;right:8px;font-size:10px;color:rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+
+<!-- PARALLAX BACKGROUND -->
+<div class="parallax">
+  <div class="layer mountains"></div>
+  <div class="layer clouds"></div>
+  <div class="layer grid"></div>
+</div>
+
+<!-- HORIZONTAL SCROLL TRACK -->
+<div class="track" id="track">
+  <!-- 1 --><div class="card" data-year="250"><div class="content" style="background:var(--pol)"><div class="year">250 CE</div><h2>Yamato Court Unifies Central Honshu</h2><p class="significance">First political center; divine emperor cult begins.</p><iframe src="https://www.youtube.com/embed/8fD2B3l5X0s" allowfullscreen></iframe></div></div>
+  <!-- 2 --><div class="card" data-year="552"><div class="content" style="background:var(--cul)"><div class="year">552 CE</div><h2>Buddhism Arrives from Korea</h2><p class="significance">Cultural revolution—temples, art, new royal ideology.</p><iframe src="https://www.youtube.com/embed/1vTj8vPBlLc" allowfullscreen></iframe></div></div>
+  <!-- 3 --><div class="card" data-year="645"><div class="content" style="background:var(--eco)"><div class="year">645 CE</div><h2>Taika Reforms</h2><p class="significance">Land nationalization & Chinese-style taxes strengthen imperial coffers.</p><iframe src="https://www.youtube.com/embed/9h2xF6J1n8M" allowfullscreen></iframe></div></div>
+  <!-- 4 --><div class="card" data-year="794"><div class="content" style="background:var(--cul)"><div class="year">794 CE</div><h2>Capital Moves to Heian-kyō</h2><p class="significance">Golden age of court literature & refined aesthetics.</p><iframe src="https://www.youtube.com/embed/0dBz1a5nK1s" allowfullscreen></iframe></div></div>
+  <!-- 5 --><div class="card" data-year="1185"><div class="content" style="background:var(--pol)"><div class="year">1185 CE</div><h2>Kamakura Shogunate Founded</h2><p class="significance">Power shifts from emperor to military shogun; samurai rise.</p><iframe src="https://www.youtube.com/embed/7pSkX3uRP2g" allowfullscreen></iframe></div></div>
+  <!-- 6 --><div class="card" data-year="1543"><div class="content" style="background:var(--eco)"><div class="year">1543 CE</div><h2>Portuguese Arrive with Firearms</h2><p class="significance">Economic & tech shock—guns reshape warfare; Nanban trade begins.</p><iframe src="https://www.youtube.com/embed/4M6CH5cKLyY" allowfullscreen></iframe></div></div>
+  <!-- 7 --><div class="card" data-year="1603"><div class="content" style="background:var(--pol)"><div class="year">1603 CE</div><h2>Tokugawa Shogunate Begins</h2><p class="significance">250-year peace; strict social order; sakoku (closed country).</p></div></div>
+  <!-- 8 --><div class="card" data-year="1853"><div class="content" style="background:var(--pol)"><div class="year">1853 CE</div><h2>Perry’s Black Ships</h2><p class="significance">End of isolation; unequal treaties weaken shogun.</p></div></div>
+  <!-- 9 --><div class="card" data-year="1868"><div class="content" style="background:var(--pol)"><div class="year">1868 CE</div><h2>Meiji Restoration</h2><p class="significance">Emperor restored; rapid modernization—railways, industry, conscription.</p></div></div>
+  <!--10--><div class="card" data-year="1895"><div class="content" style="background:var(--pol)"><div class="year">1895 CE</div><h2>First Sino-Japanese War Ends</h2><p class="significance">Japan defeats Qing, wins Taiwan; becomes regional imperial power.</p></div></div>
+</div>
+
+<div class="hint">Swipe or use ← → keys to explore</div>
+<footer>Sources: NHK, CrashCourse, BBC – verified 14 Nov 2025</footer>
+
+<script>
+// ------- scroll-snap fade-in observer -------
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{e.target.classList.toggle('in',e.isIntersecting)})
+},{threshold:.45});
+
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+// ------- keyboard nav -------
+window.addEventListener('keydown',e=>{
+  const t=document.getElementById('track');
+  if(e.key==='ArrowLeft') t.scrollBy({left:-window.innerWidth,behavior:'smooth'});
+  if(e.key==='ArrowRight') t.scrollBy({left:window.innerWidth,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
